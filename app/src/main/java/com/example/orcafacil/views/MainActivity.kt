@@ -6,6 +6,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.orcafacil.adapter.OrcamentoAdapter
+import com.example.orcafacil.data.OrcamentoMock
 import com.example.orcafacil.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -21,6 +24,10 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
+        binding.rvOrcamentos.layoutManager = LinearLayoutManager(this)
+        binding.rvOrcamentos.adapter = OrcamentoAdapter(OrcamentoMock.obterLista())
+
         binding.btnCriarOrcamento.setOnClickListener {
             val intent = Intent(this, OrcamentoActivity::class.java)
             startActivity(intent)
