@@ -1,10 +1,12 @@
-package com.example.orcafacil
+package com.example.orcafacil.views
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.orcafacil.R
+import com.example.orcafacil.calcularOrcamento
 import com.example.orcafacil.databinding.ActivityResultadoBinding
 
 class ResultadoActivity : AppCompatActivity() {

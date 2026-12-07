@@ -1,4 +1,4 @@
-package com.example.orcafacil
+package com.example.orcafacil.views
 
 import android.content.Intent
 import android.os.Bundle

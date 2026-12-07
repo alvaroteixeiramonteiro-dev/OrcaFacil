@@ -1,4 +1,4 @@
-package com.example.orcafacil
+package com.example.orcafacil.views
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,14 +6,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.orcafacil.R
 import com.example.orcafacil.databinding.ActivityOrcamentoBinding
-
-data class DadosFormulario(
-    val descricao: String,
-    val horas: Double,
-    val precoHora: Double,
-    val despesas: Double
-)
+import com.example.orcafacil.model.DadosFormulario
 
 class OrcamentoActivity : AppCompatActivity() {
     private val binding by lazy { ActivityOrcamentoBinding.inflate(layoutInflater) }
