@@ -26,5 +26,5 @@
     <string name="resultado_despesas">Despesas: %1$.2f €</string>
     <string name="resultado_total">Total: %1$.2f €</string>
     <string name="editar">Editar</string>
-    <string name="novo_orcamento">Novo orçamento</string>
+    <string name="guardar">Guardar</string>
 </resources>

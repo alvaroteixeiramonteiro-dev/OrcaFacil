@@ -1,5 +1,6 @@
 package com.example.orcafacil.views
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -36,5 +37,19 @@ class ResultadoActivity : AppCompatActivity() {
         binding.tvTotal.text = getString(R.string.resultado_total, resultado.total)
 
         binding.btnEditar.setOnClickListener { finish() }
+
+        binding.btnGuardar.setOnClickListener {
+            val dados = Intent()
+            dados.putExtra("descricao", descricao)
+            dados.putExtra("horas", horas)
+            dados.putExtra("precoHora", precoHora)
+
+            // TODO: despesas, custoServico e total (os valores de "resultado", já arredondados)
+            dados.putExtra("despesas", resultado.despesas)
+            dados.putExtra("custoServico", resultado.custoServico)
+            dados.putExtra("total", resultado.total)
+            setResult(RESULT_OK, dados)
+            finish()
+        }
     }
 }

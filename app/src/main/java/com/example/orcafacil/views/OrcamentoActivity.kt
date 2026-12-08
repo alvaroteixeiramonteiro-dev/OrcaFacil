@@ -3,6 +3,7 @@ package com.example.orcafacil.views
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -12,6 +13,16 @@ import com.example.orcafacil.model.DadosFormulario
 
 class OrcamentoActivity : AppCompatActivity() {
     private val binding by lazy { ActivityOrcamentoBinding.inflate(layoutInflater) }
+
+    private val launcherResultado = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        resultado ->
+        if (resultado.resultCode == RESULT_OK) {
+            setResult(RESULT_OK, resultado.data)
+            finish()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -30,7 +41,7 @@ class OrcamentoActivity : AppCompatActivity() {
                 intent.putExtra("horas", dados.horas)
                 intent.putExtra("precoHora", dados.precoHora)
                 intent.putExtra("despesas", dados.despesas)
-                startActivity(intent)
+                launcherResultado.launch(intent)
             }
         }
     }
@@ -43,7 +54,6 @@ class OrcamentoActivity : AppCompatActivity() {
             binding.etDescricao.requestFocus()
             return null
         }
-
 
         val horas = binding.etHoras.text.toString().trim().replace(',','.')
             .toDoubleOrNull()

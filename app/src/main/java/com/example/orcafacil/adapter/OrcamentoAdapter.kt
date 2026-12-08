@@ -19,7 +19,6 @@ class OrcamentoAdapter(private val lista: ArrayList<Orcamento>) :
     }
 
     override fun getItemCount(): Int {
-        // TODO 3: o tamanho da lista
         return lista.size
     }
 
