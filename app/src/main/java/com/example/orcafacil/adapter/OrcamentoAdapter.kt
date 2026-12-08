@@ -7,8 +7,10 @@ import com.example.orcafacil.R
 import com.example.orcafacil.databinding.ItemOrcamentoBinding
 import com.example.orcafacil.model.Orcamento
 
-class OrcamentoAdapter(private val lista: ArrayList<Orcamento>) :
-    RecyclerView.Adapter<OrcamentoAdapter.OrcamentoViewHolder>() {
+class OrcamentoAdapter(
+    private val lista: ArrayList<Orcamento>,
+    private val onDelete: (Int) -> Unit
+) : RecyclerView.Adapter<OrcamentoAdapter.OrcamentoViewHolder>() {
 
     class OrcamentoViewHolder(val binding: ItemOrcamentoBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -26,6 +28,11 @@ class OrcamentoAdapter(private val lista: ArrayList<Orcamento>) :
         val orcamento = lista[position]
         holder.binding.tvItemDescricao.text = orcamento.descricao
         holder.binding.tvItemTotal.text = holder.itemView.context.getString(R.string.resultado_total, orcamento.total)
+        holder.itemView.setOnLongClickListener {
+            onDelete(holder.bindingAdapterPosition)
+            true
+        }
     }
+
 }
 

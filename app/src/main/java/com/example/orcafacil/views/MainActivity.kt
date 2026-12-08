@@ -1,13 +1,16 @@
 package com.example.orcafacil.views
 
+import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.orcafacil.R
 import com.example.orcafacil.adapter.OrcamentoAdapter
 import com.example.orcafacil.data.OrcamentoMock
 import com.example.orcafacil.databinding.ActivityMainBinding
@@ -18,13 +21,15 @@ class MainActivity : AppCompatActivity() {
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
 
     private val lista = OrcamentoMock.obterLista()
-    private val adapter = OrcamentoAdapter(lista)
+    private val adapter = OrcamentoAdapter(lista) {
+        posicao ->
+        confirmarRemocao(posicao)
+    }
 
     private val launcherOrcamento = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
-        resultado ->
-        val dados = resultado.data
+        resultado -> val dados = resultado.data
         if (resultado.resultCode == RESULT_OK && dados != null) {
             val orcamento = Orcamento(
                 descricao = dados.getStringExtra("descricao") ?: "",
@@ -35,7 +40,8 @@ class MainActivity : AppCompatActivity() {
                 total = dados.getDoubleExtra("total", 0.0)
             )
             lista.add(orcamento)
-            adapter.notifyItemInserted(lista.size- 1)
+            adapter.notifyItemInserted(lista.size - 1)
+            atualizarEstadoVazio()
         }
     }
 
@@ -56,5 +62,23 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, OrcamentoActivity::class.java)
             launcherOrcamento.launch(intent)
         }
+        atualizarEstadoVazio()
+    }
+
+    private fun confirmarRemocao(posicao: Int) {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.remover_titulo)
+            .setMessage(R.string.remover_mensagem)
+            .setPositiveButton(R.string.remover) { _, _ ->
+                lista.removeAt(posicao)
+                adapter.notifyItemRemoved(posicao)
+                atualizarEstadoVazio()
+            }
+            .setNegativeButton(R.string.cancelar, null)
+            .show()
+    }
+
+    private fun atualizarEstadoVazio() {
+        binding.tvVazio.visibility = if (lista.isEmpty()) View.VISIBLE else View.GONE
     }
 }

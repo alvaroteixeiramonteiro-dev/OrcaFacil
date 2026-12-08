@@ -44,7 +44,6 @@ class ResultadoActivity : AppCompatActivity() {
             dados.putExtra("horas", horas)
             dados.putExtra("precoHora", precoHora)
 
-            // TODO: despesas, custoServico e total (os valores de "resultado", já arredondados)
             dados.putExtra("despesas", resultado.despesas)
             dados.putExtra("custoServico", resultado.custoServico)
             dados.putExtra("total", resultado.total)
