@@ -1,11 +1,11 @@
 package com.example.orcafacil.views
 
-import androidx.appcompat.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -39,8 +39,8 @@ class MainActivity : AppCompatActivity() {
                 custoServico = dados.getDoubleExtra("custoServico", 0.0),
                 total = dados.getDoubleExtra("total", 0.0)
             )
-            lista.add(orcamento)
-            adapter.notifyItemInserted(lista.size - 1)
+            lista.add(0, orcamento)
+            adapter.notifyItemInserted(0)
             atualizarEstadoVazio()
         }
     }
@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvOrcamentos.layoutManager = LinearLayoutManager(this)
         binding.rvOrcamentos.adapter = adapter
+        binding.rvOrcamentos.scrollToPosition(0)
 
         binding.btnCriarOrcamento.setOnClickListener {
             val intent = Intent(this, OrcamentoActivity::class.java)
