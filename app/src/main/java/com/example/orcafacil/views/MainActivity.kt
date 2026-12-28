@@ -20,21 +20,35 @@ import com.example.orcafacil.model.Orcamento
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.ListenerRegistration
 
+/**
+ * Ecrã principal. Mostra a lista de orçamentos do utilizador, atualizada em tempo real a
+ * partir do Firestore, e permite criar, editar e remover orçamentos e terminar a sessão.
+ *
+ * Criar ou editar passa por três ecrãs: MainActivity → OrcamentoActivity (formulário) →
+ * ResultadoActivity (cálculo). O orçamento guardado volta pela mesma cadeia até aqui.
+ */
 class MainActivity : AppCompatActivity() {
 
+    // ViewBinding criado só quando é usado (lazy)
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
+    // Serviço de autenticação do Firebase (indica o utilizador com sessão iniciada)
     private val auth = FirebaseAuth.getInstance()
 
+    // Lista mostrada no ecrã. É esvaziada e voltada a preencher sempre que chegam dados novos.
     private val lista = ArrayList<Orcamento>()
+    // Ligação ao listener do Firestore; tem de ser removida quando o ecrã deixa de estar visível
     private var ligacaoFirestore: ListenerRegistration? = null
 
+    // Orçamento que está a ser editado (null quando se está a criar um novo)
     private var orcamentoEmEdicao: Orcamento? = null
 
+    // Recebe o resultado do fluxo do formulário. Com RESULT_OK chegam os valores do orçamento.
     private val launcherOrcamento = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) { resultado ->
         val dados = resultado.data
         if (resultado.resultCode == RESULT_OK && dados != null) {
+            // Reconstrói o orçamento a partir dos valores devolvidos pelo ecrã de resultado
             val orcamento = Orcamento(
                 descricao = dados.getStringExtra("descricao") ?: "",
                 precoHora = dados.getDoubleExtra("precoHora", 0.0),
@@ -45,6 +59,8 @@ class MainActivity : AppCompatActivity() {
                 criadoEm = System.currentTimeMillis()
             )
             // A lista atualiza-se sozinha, através do listener
+            // Se havia um orçamento em edição, atualiza-o (mantendo o id e a data de criação);
+            // caso contrário, cria um orçamento novo
             val original = orcamentoEmEdicao
             orcamentoEmEdicao = null
             if (original != null) {
@@ -64,6 +80,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Adaptador da lista: toque curto edita e toque longo remove (com confirmação)
     private val adapter = OrcamentoAdapter(
         lista,
         onEdit = { posicao -> editar(posicao) },
@@ -74,32 +91,39 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
+        // Ajusta o ecrã às barras do sistema (edge-to-edge)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
+        // Configura a lista: disposição vertical e adaptador
         binding.rvOrcamentos.layoutManager = LinearLayoutManager(this)
         binding.rvOrcamentos.adapter = adapter
 
+        // Criar orçamento novo: descarta qualquer edição pendente e abre o formulário vazio
         binding.btnCriarOrcamento.setOnClickListener {
             orcamentoEmEdicao = null
             val intent = Intent(this, OrcamentoActivity::class.java)
             launcherOrcamento.launch(intent)
         }
 
+        // Mostra o email da conta com sessão iniciada e liga o botão de terminar sessão
         binding.tvUtilizador.text = getString(R.string.sessao_iniciada, auth.currentUser?.email ?: "")
         binding.btnSair.setOnClickListener { confirmarSaida() }
     }
 
+    // Começa a ouvir o Firestore quando o ecrã fica visível
     override fun onStart() {
         super.onStart()
         ligacaoFirestore = OrcamentoRepository.ouvir(
             onDados = { novos ->
+                // Se a lista cresceu (orçamento novo), volta ao topo para o mostrar
                 val cresceu = novos.size > lista.size
                 lista.clear()
                 lista.addAll(novos)
+                // Avisa o adaptador de que os dados mudaram
                 adapter.notifyDataSetChanged()
                 atualizarEstadoVazio()
                 if (cresceu) {
@@ -112,18 +136,26 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    // Deixa de ouvir o Firestore quando o ecrã deixa de estar visível (poupa dados e bateria)
     override fun onStop() {
         super.onStop()
         pararListener()
     }
 
+    /** Remove o listener do Firestore, se existir. */
     private fun pararListener() {
         ligacaoFirestore?.remove()
         ligacaoFirestore = null
     }
 
+    /**
+     * Pede confirmação antes de remover o orçamento da posição indicada.
+     * A lista atualiza-se sozinha depois, através do listener.
+     */
     private fun confirmarRemocao(posicao: Int) {
+        // Ignora posições inválidas (por exemplo, se o item já foi removido entretanto)
         if (posicao == RecyclerView.NO_POSITION || posicao >= lista.size) return
+        // Guarda já o orçamento, porque a lista pode mudar enquanto o diálogo está aberto
         val orcamento = lista[posicao]
         AlertDialog.Builder(this)
             .setTitle(R.string.remover_titulo)
@@ -139,6 +171,7 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    /** Pede confirmação e termina a sessão, voltando ao ecrã de início de sessão. */
     private fun confirmarSaida() {
         AlertDialog.Builder(this)
             .setTitle(R.string.sair_titulo)
@@ -146,6 +179,7 @@ class MainActivity : AppCompatActivity() {
             .setPositiveButton(R.string.sair_confirmar) { _, _ ->
                 pararListener() // evita um erro de permissões depois do signOut
                 auth.signOut()
+                // Abre o início de sessão e limpa o histórico, para o gesto de voltar não regressar à lista
                 val intent = Intent(this, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
@@ -154,13 +188,16 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
+    /** Mostra a mensagem «Sem orçamentos» só quando a lista está vazia. */
     private fun atualizarEstadoVazio() {
         binding.tvVazio.visibility = if (lista.isEmpty()) View.VISIBLE else View.GONE
     }
 
+    /** Abre o formulário preenchido com os dados do orçamento da posição indicada. */
     private fun editar(posicao: Int) {
         if (posicao == RecyclerView.NO_POSITION || posicao >= lista.size) return
         val orcamento = lista[posicao]
+        // Memoriza o orçamento para o atualizar (e não duplicar) quando o resultado voltar
         orcamentoEmEdicao = orcamento
         val intent = Intent(this, OrcamentoActivity::class.java)
         intent.putExtra("descricao", orcamento.descricao)

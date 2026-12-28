@@ -15,34 +15,46 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 
+/**
+ * Ecrã de registo de uma conta nova (email, password e confirmação da password).
+ * Quando a conta é criada o Firebase inicia a sessão automaticamente.
+ */
 class RegistoActivity : AppCompatActivity() {
 
+    // ViewBinding criado só quando é usado (lazy)
     private val binding by lazy { ActivityRegistoBinding.inflate(layoutInflater) }
+    // Serviço de autenticação do Firebase
     private val auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(binding.root)
+        // Ajusta o ecrã às barras do sistema (edge-to-edge)
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
+        // Criar conta; «Já tem conta?» fecha este ecrã e volta ao início de sessão
         binding.btnCriarConta.setOnClickListener { registar() }
         binding.tvJaTemConta.setOnClickListener { finish() }
     }
 
+    /** Valida os campos e, se estiver tudo certo, cria a conta no Firebase. */
     private fun registar() {
+        // O email é aparado de espaços; as passwords não
         val email = binding.etEmail.text.toString().trim()
         val password = binding.etPassword.text.toString()
         val confirmar = binding.etConfirmarPassword.text.toString()
 
+        // Limpa os erros da tentativa anterior
         binding.tilEmail.error = null
         binding.tilPassword.error = null
         binding.tilConfirmarPassword.error = null
 
+        // Validações simples, antes de contactar o servidor
         if (email.isEmpty()) {
             binding.tilEmail.error = getString(R.string.erro_email_vazio)
             return
@@ -55,6 +67,7 @@ class RegistoActivity : AppCompatActivity() {
             binding.tilPassword.error = getString(R.string.erro_password_vazia)
             return
         }
+        // O Firebase exige pelo menos 6 caracteres
         if (password.length < 6) {
             binding.tilPassword.error = getString(R.string.erro_password_curta)
             return
@@ -64,8 +77,10 @@ class RegistoActivity : AppCompatActivity() {
             return
         }
 
+        // Desativa o botão enquanto espera pela resposta
         binding.btnCriarConta.isEnabled = false
 
+        // Pede ao Firebase para criar a conta; a resposta chega mais tarde, no listener
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { tarefa ->
                 binding.btnCriarConta.isEnabled = true
@@ -76,6 +91,7 @@ class RegistoActivity : AppCompatActivity() {
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                 } else {
+                    // Cada tipo de erro é mostrado no campo a que diz respeito
                     when (tarefa.exception) {
                         is FirebaseAuthUserCollisionException -> {
                             binding.tilEmail.error = getString(R.string.erro_email_existente)
