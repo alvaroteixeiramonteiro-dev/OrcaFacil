@@ -26,10 +26,9 @@ class MainActivity : AppCompatActivity() {
     private val auth = FirebaseAuth.getInstance()
 
     private val lista = ArrayList<Orcamento>()
-    private val adapter = OrcamentoAdapter(lista) { posicao ->
-        confirmarRemocao(posicao)
-    }
     private var ligacaoFirestore: ListenerRegistration? = null
+
+    private var orcamentoEmEdicao: Orcamento? = null
 
     private val launcherOrcamento = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -46,13 +45,30 @@ class MainActivity : AppCompatActivity() {
                 criadoEm = System.currentTimeMillis()
             )
             // A lista atualiza-se sozinha, através do listener
-            OrcamentoRepository.guardar(orcamento) { sucesso ->
-                if (!sucesso) {
-                    Toast.makeText(this, R.string.erro_guardar, Toast.LENGTH_LONG).show()
+            val original = orcamentoEmEdicao
+            orcamentoEmEdicao = null
+            if (original != null) {
+                val atualizado = orcamento.copy(id = original.id, criadoEm = original.criadoEm)
+                OrcamentoRepository.atualizar(atualizado) { sucesso ->
+                    if (!sucesso) {
+                        Toast.makeText(this, R.string.erro_guardar, Toast.LENGTH_LONG).show()
+                    }
+                }
+            } else {
+                OrcamentoRepository.guardar(orcamento) { sucesso ->
+                    if (!sucesso) {
+                        Toast.makeText(this, R.string.erro_guardar, Toast.LENGTH_LONG).show()
+                    }
                 }
             }
         }
     }
+
+    private val adapter = OrcamentoAdapter(
+        lista,
+        onEdit = { posicao -> editar(posicao) },
+        onDelete = { posicao -> confirmarRemocao(posicao) }
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +84,7 @@ class MainActivity : AppCompatActivity() {
         binding.rvOrcamentos.adapter = adapter
 
         binding.btnCriarOrcamento.setOnClickListener {
+            orcamentoEmEdicao = null
             val intent = Intent(this, OrcamentoActivity::class.java)
             launcherOrcamento.launch(intent)
         }
@@ -139,5 +156,17 @@ class MainActivity : AppCompatActivity() {
 
     private fun atualizarEstadoVazio() {
         binding.tvVazio.visibility = if (lista.isEmpty()) View.VISIBLE else View.GONE
+    }
+
+    private fun editar(posicao: Int) {
+        if (posicao == RecyclerView.NO_POSITION || posicao >= lista.size) return
+        val orcamento = lista[posicao]
+        orcamentoEmEdicao = orcamento
+        val intent = Intent(this, OrcamentoActivity::class.java)
+        intent.putExtra("descricao", orcamento.descricao)
+        intent.putExtra("horas", orcamento.horas)
+        intent.putExtra("precoHora", orcamento.precoHora)
+        intent.putExtra("despesas", orcamento.despesas)
+        launcherOrcamento.launch(intent)
     }
 }

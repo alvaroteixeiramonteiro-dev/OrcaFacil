@@ -33,6 +33,7 @@ class OrcamentoActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+
         binding.btnCalcular.setOnClickListener {
             val dados = validarFormulario()
             if (dados != null) {
@@ -43,6 +44,14 @@ class OrcamentoActivity : AppCompatActivity() {
                 intent.putExtra("despesas", dados.despesas)
                 launcherResultado.launch(intent)
             }
+        }
+
+        // Modo edição: o formulário abre preenchido (só na primeira criação do ecrã)
+        if (savedInstanceState == null && intent.hasExtra("descricao")) {
+            binding.etDescricao.setText(intent.getStringExtra("descricao"))
+            binding.etHoras.setText(formatar(intent.getDoubleExtra("horas", 0.0)))
+            binding.etPrecoHora.setText(formatar(intent.getDoubleExtra("precoHora", 0.0)))
+            binding.etDespesas.setText(formatar(intent.getDoubleExtra("despesas", 0.0)))
         }
     }
     private fun validarFormulario(): DadosFormulario? {
@@ -83,5 +92,9 @@ class OrcamentoActivity : AppCompatActivity() {
         }
 
         return DadosFormulario(descricao, horas, precoHora, despesas)
+    }
+
+    private fun formatar(valor: Double): String {
+        return valor.toString().removeSuffix(".0")
     }
 }

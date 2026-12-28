@@ -50,4 +50,13 @@ object OrcamentoRepository {
         }
         colecao.document(id).delete().addOnCompleteListener { onResultado(it.isSuccessful) }
     }
+
+    fun atualizar(orcamento: Orcamento, onResultado: (Boolean) -> Unit) {
+        val colecao = colecao()
+        if (colecao == null || orcamento.id.isEmpty()) {
+            onResultado(false)
+            return
+        }
+        colecao.document(orcamento.id).set(orcamento).addOnCompleteListener { onResultado(it.isSuccessful) }
+    }
 }
