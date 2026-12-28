@@ -67,5 +67,9 @@ class LoginActivity : AppCompatActivity() {
                     }
                 }
         }
+
+        binding.tvCriarConta.setOnClickListener {
+            startActivity(Intent(this, RegistoActivity::class.java))
+        }
     }
 }
