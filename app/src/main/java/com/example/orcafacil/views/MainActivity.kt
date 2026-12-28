@@ -3,6 +3,7 @@ package com.example.orcafacil.views
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -10,27 +11,30 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.orcafacil.R
 import com.example.orcafacil.adapter.OrcamentoAdapter
-import com.example.orcafacil.data.OrcamentoMock
+import com.example.orcafacil.data.OrcamentoRepository
 import com.example.orcafacil.databinding.ActivityMainBinding
 import com.example.orcafacil.model.Orcamento
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.ListenerRegistration
 
 class MainActivity : AppCompatActivity() {
 
     private val binding by lazy { ActivityMainBinding.inflate(layoutInflater) }
+    private val auth = FirebaseAuth.getInstance()
 
-    private val lista = OrcamentoMock.obterLista()
-    private val adapter = OrcamentoAdapter(lista) {
-        posicao ->
+    private val lista = ArrayList<Orcamento>()
+    private val adapter = OrcamentoAdapter(lista) { posicao ->
         confirmarRemocao(posicao)
     }
+    private var ligacaoFirestore: ListenerRegistration? = null
 
     private val launcherOrcamento = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) {
-        resultado -> val dados = resultado.data
+    ) { resultado ->
+        val dados = resultado.data
         if (resultado.resultCode == RESULT_OK && dados != null) {
             val orcamento = Orcamento(
                 descricao = dados.getStringExtra("descricao") ?: "",
@@ -38,15 +42,17 @@ class MainActivity : AppCompatActivity() {
                 horas = dados.getDoubleExtra("horas", 0.0),
                 despesas = dados.getDoubleExtra("despesas", 0.0),
                 custoServico = dados.getDoubleExtra("custoServico", 0.0),
-                total = dados.getDoubleExtra("total", 0.0)
+                total = dados.getDoubleExtra("total", 0.0),
+                criadoEm = System.currentTimeMillis()
             )
-            lista.add(0, orcamento)
-            adapter.notifyItemInserted(0)
-            atualizarEstadoVazio()
+            // A lista atualiza-se sozinha, através do listener
+            OrcamentoRepository.guardar(orcamento) { sucesso ->
+                if (!sucesso) {
+                    Toast.makeText(this, R.string.erro_guardar, Toast.LENGTH_LONG).show()
+                }
+            }
         }
     }
-
-    private val auth = FirebaseAuth.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,26 +66,57 @@ class MainActivity : AppCompatActivity() {
 
         binding.rvOrcamentos.layoutManager = LinearLayoutManager(this)
         binding.rvOrcamentos.adapter = adapter
-        binding.rvOrcamentos.scrollToPosition(0)
 
         binding.btnCriarOrcamento.setOnClickListener {
             val intent = Intent(this, OrcamentoActivity::class.java)
             launcherOrcamento.launch(intent)
         }
-        atualizarEstadoVazio()
 
         binding.tvUtilizador.text = getString(R.string.sessao_iniciada, auth.currentUser?.email ?: "")
         binding.btnSair.setOnClickListener { confirmarSaida() }
     }
 
+    override fun onStart() {
+        super.onStart()
+        ligacaoFirestore = OrcamentoRepository.ouvir(
+            onDados = { novos ->
+                val cresceu = novos.size > lista.size
+                lista.clear()
+                lista.addAll(novos)
+                adapter.notifyDataSetChanged()
+                atualizarEstadoVazio()
+                if (cresceu) {
+                    binding.rvOrcamentos.scrollToPosition(0)
+                }
+            },
+            onErro = {
+                Toast.makeText(this, R.string.erro_carregar, Toast.LENGTH_LONG).show()
+            }
+        )
+    }
+
+    override fun onStop() {
+        super.onStop()
+        pararListener()
+    }
+
+    private fun pararListener() {
+        ligacaoFirestore?.remove()
+        ligacaoFirestore = null
+    }
+
     private fun confirmarRemocao(posicao: Int) {
+        if (posicao == RecyclerView.NO_POSITION || posicao >= lista.size) return
+        val orcamento = lista[posicao]
         AlertDialog.Builder(this)
             .setTitle(R.string.remover_titulo)
             .setMessage(R.string.remover_mensagem)
             .setPositiveButton(R.string.remover) { _, _ ->
-                lista.removeAt(posicao)
-                adapter.notifyItemRemoved(posicao)
-                atualizarEstadoVazio()
+                OrcamentoRepository.remover(orcamento.id) { sucesso ->
+                    if (!sucesso) {
+                        Toast.makeText(this, R.string.erro_remover, Toast.LENGTH_LONG).show()
+                    }
+                }
             }
             .setNegativeButton(R.string.cancelar, null)
             .show()
@@ -90,6 +127,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle(R.string.sair_titulo)
             .setMessage(R.string.sair_mensagem)
             .setPositiveButton(R.string.sair_confirmar) { _, _ ->
+                pararListener() // evita um erro de permissões depois do signOut
                 auth.signOut()
                 val intent = Intent(this, LoginActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

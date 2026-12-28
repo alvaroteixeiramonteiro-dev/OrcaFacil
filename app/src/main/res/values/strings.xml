@@ -64,4 +64,7 @@
     <string name="sair_mensagem">Pretende terminar a sessão?</string>
     <string name="sair_confirmar">Terminar</string>
     <string name="sessao_iniciada">Sessão iniciada como %1$s</string>
+    <string name="erro_carregar">Não foi possível carregar os orçamentos.</string>
+    <string name="erro_guardar">Não foi possível guardar o orçamento.</string>
+    <string name="erro_remover">Não foi possível remover o orçamento.</string>
 </resources>
