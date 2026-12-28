@@ -89,6 +89,19 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Se o ecrã foi recriado (por exemplo, ao rodar o telemóvel) a meio de uma edição,
+        // recupera o orçamento em edição, para o guardar por cima em vez de criar um duplicado
+        if (savedInstanceState != null) {
+            val idEmEdicao = savedInstanceState.getString("idEmEdicao")
+            if (idEmEdicao != null) {
+                orcamentoEmEdicao = Orcamento(
+                    criadoEm = savedInstanceState.getLong("criadoEmEdicao"),
+                    id = idEmEdicao
+                )
+            }
+        }
+
         enableEdgeToEdge()
         setContentView(binding.root)
         // Ajusta o ecrã às barras do sistema (edge-to-edge)
@@ -112,6 +125,16 @@ class MainActivity : AppCompatActivity() {
         // Mostra o email da conta com sessão iniciada e liga o botão de terminar sessão
         binding.tvUtilizador.text = getString(R.string.sessao_iniciada, auth.currentUser?.email ?: "")
         binding.btnSair.setOnClickListener { confirmarSaida() }
+    }
+
+    // Guarda o orçamento em edição (só o id e a data de criação, que é o que o resultado precisa)
+    // para não se perder se o ecrã for recriado enquanto o formulário está aberto
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        orcamentoEmEdicao?.let {
+            outState.putString("idEmEdicao", it.id)
+            outState.putLong("criadoEmEdicao", it.criadoEm)
+        }
     }
 
     // Começa a ouvir o Firestore quando o ecrã fica visível
