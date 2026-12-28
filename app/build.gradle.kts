@@ -9,8 +9,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.orcafacil"
-        minSdk = 23
+        applicationId = "com.alvaromonteiro.orcafacil"
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
