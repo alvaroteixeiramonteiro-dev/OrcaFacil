@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">OrçaFácil</string>
-    <string name="inicio_descricao">Calcula uma estimativa para o teu serviço com base nas horas 
+    <string name="inicio_descricao">Calcule uma estimativa para o seu serviço com base nas horas
         de trabalho e nas despesas adicionais.</string>
     <string name="criar_orcamento">Criar orçamento</string>
     <string name="orcamento_titulo">Criar orçamento</string>
@@ -29,7 +29,7 @@
     <string name="guardar">Guardar</string>
     <string name="remover_titulo">Remover orçamento</string>
     <string name="remover_mensagem">Remover este orçamento?</string>
-    <string name="remover">Remover?</string>
+    <string name="remover">Remover</string>
     <string name="cancelar">Cancelar</string>
     <string name="sem_orcamentos">Sem orçamentos guardados</string>
     <string name="splash_subtitulo">Orçamentos sem complicações</string>
@@ -44,4 +44,13 @@
     <string name="erro_password_vazia">Introduza a password.</string>
     <string name="erro_login_credenciais">Email ou password incorretos.</string>
     <string name="erro_login_generico">Não foi possível iniciar sessão. Verifique a ligação à Internet.</string>
+    <string name="registo_titulo">Criar conta</string>
+    <string name="registo_confirmar_password">Confirmar password</string>
+    <string name="registo_criar_conta">Criar conta</string>
+    <string name="registo_ja_tem_conta">Já tem conta? Inicie sessão</string>
+    <string name="erro_password_curta">A password deve ter pelo menos 6 caracteres.</string>
+    <string name="erro_passwords_diferentes">As passwords não coincidem.</string>
+    <string name="erro_email_existente">Já existe uma conta com este email.</string>
+    <string name="erro_password_fraca">A password é demasiado fraca.</string>
+    <string name="erro_registo_generico">Não foi possível criar a conta. Verifique a ligação à Internet.</string>
 </resources>
