@@ -12,23 +12,24 @@
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:padding="24dp">
+
         <TextView
             android:id="@+id/tvTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center"
             android:text="@string/app_name"
             android:textSize="32sp"
-            android:textStyle="bold"
-            android:gravity="center"/>
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvDescricao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:gravity="center"
             android:text="@string/inicio_descricao"
-            android:textSize="18sp"
-            android:gravity="center"/>
+            android:textSize="18sp" />
 
         <TextView
             android:id="@+id/tvVazio"
@@ -37,24 +38,39 @@
             android:layout_marginTop="16dp"
             android:text="@string/sem_orcamentos"
             android:textSize="18sp"
-            android:visibility="gone"/>
+            android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvOrcamentos"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="16dp" />
-        
+            android:layout_marginTop="16dp"
+            android:layout_weight="1" />
+
         <Button
             android:id="@+id/btnCriarOrcamento"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:minHeight="48dp"
-            android:layout_marginTop="32dp"
             android:text="@string/criar_orcamento"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false" />
 
+        <TextView
+            android:id="@+id/tvUtilizador"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnSair"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/sair"
+            android:textAllCaps="false" />
     </LinearLayout>
-
 </LinearLayout>

@@ -15,6 +15,7 @@ import com.example.orcafacil.adapter.OrcamentoAdapter
 import com.example.orcafacil.data.OrcamentoMock
 import com.example.orcafacil.databinding.ActivityMainBinding
 import com.example.orcafacil.model.Orcamento
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
@@ -45,6 +46,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val auth = FirebaseAuth.getInstance()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -64,6 +67,9 @@ class MainActivity : AppCompatActivity() {
             launcherOrcamento.launch(intent)
         }
         atualizarEstadoVazio()
+
+        binding.tvUtilizador.text = getString(R.string.sessao_iniciada, auth.currentUser?.email ?: "")
+        binding.btnSair.setOnClickListener { confirmarSaida() }
     }
 
     private fun confirmarRemocao(posicao: Int) {
@@ -74,6 +80,20 @@ class MainActivity : AppCompatActivity() {
                 lista.removeAt(posicao)
                 adapter.notifyItemRemoved(posicao)
                 atualizarEstadoVazio()
+            }
+            .setNegativeButton(R.string.cancelar, null)
+            .show()
+    }
+
+    private fun confirmarSaida() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sair_titulo)
+            .setMessage(R.string.sair_mensagem)
+            .setPositiveButton(R.string.sair_confirmar) { _, _ ->
+                auth.signOut()
+                val intent = Intent(this, LoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
             }
             .setNegativeButton(R.string.cancelar, null)
             .show()

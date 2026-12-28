@@ -59,4 +59,9 @@
     <string name="recuperar_confirmacao">Se existir uma conta com este email, enviámos um link para redefinir a password. Verifique também a pasta de spam.</string>
     <string name="recuperar_voltar">Voltar ao início de sessão</string>
     <string name="erro_recuperar_generico">Não foi possível enviar o email. Verifique a ligação à Internet.</string>
+    <string name="sair">Terminar sessão</string>
+    <string name="sair_titulo">Terminar sessão</string>
+    <string name="sair_mensagem">Pretende terminar a sessão?</string>
+    <string name="sair_confirmar">Terminar</string>
+    <string name="sessao_iniciada">Sessão iniciada como %1$s</string>
 </resources>
