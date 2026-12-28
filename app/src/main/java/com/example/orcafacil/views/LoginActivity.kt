@@ -71,5 +71,11 @@ class LoginActivity : AppCompatActivity() {
         binding.tvCriarConta.setOnClickListener {
             startActivity(Intent(this, RegistoActivity::class.java))
         }
+
+        binding.tvRecuperarPassword.setOnClickListener {
+            val intent = Intent(this, RecuperarPasswordActivity::class.java)
+            intent.putExtra("email", binding.etEmail.text.toString().trim())
+            startActivity(intent)
+        }
     }
 }
