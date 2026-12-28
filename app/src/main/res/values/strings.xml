@@ -33,4 +33,15 @@
     <string name="cancelar">Cancelar</string>
     <string name="sem_orcamentos">Sem orçamentos guardados</string>
     <string name="splash_subtitulo">Orçamentos sem complicações</string>
+    <string name="login_titulo">Iniciar sessão</string>
+    <string name="login_email">Email</string>
+    <string name="login_password">Password</string>
+    <string name="login_entrar">Entrar</string>
+    <string name="login_criar_conta">Ainda não tem conta? Registe-se</string>
+    <string name="login_recuperar">Esqueceu-se da password?</string>
+    <string name="erro_email_vazio">Introduza o email.</string>
+    <string name="erro_email_invalido">O email não é válido.</string>
+    <string name="erro_password_vazia">Introduza a password.</string>
+    <string name="erro_login_credenciais">Email ou password incorretos.</string>
+    <string name="erro_login_generico">Não foi possível iniciar sessão. Verifique a ligação à Internet.</string>
 </resources>
