@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Ficheiro de configuração da aplicação: declara o ecrã de entrada e todos os ecrãs (Activities).
+         Ecrãs com exported="false" só podem ser abertos pela própria aplicação. -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,6 +12,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.OrcaFacil">
+        <!-- Ecrã de abertura: é o único ecrã de entrada (LAUNCHER), por isso só ele aparece no menu de aplicações -->
         <activity
             android:name=".views.SplashActivity"
             android:exported="true">
@@ -19,26 +22,32 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Lista de orçamentos -->
         <activity
             android:name=".views.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Formulário de orçamento -->
         <activity
             android:name=".views.OrcamentoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Resultado do cálculo -->
         <activity
             android:name=".views.ResultadoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Início de sessão -->
         <activity
             android:name=".views.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Registo de uma conta nova -->
         <activity
             android:name=".views.RegistoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Recuperação da password -->
         <activity
             android:name=".views.RecuperarPasswordActivity"
             android:exported="false"
