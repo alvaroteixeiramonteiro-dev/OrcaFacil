@@ -1,25 +1,24 @@
 <resources>
+    <!-- Geral e ecrã inicial (lista de orçamentos) -->
     <string name="app_name">OrçaFácil</string>
-    <string name="inicio_descricao">Calcule uma estimativa para o seu serviço com base nas horas
-        de trabalho e nas despesas adicionais.</string>
+    <string name="inicio_descricao">Calcule estimativas para os seus serviços a partir das horas de trabalho e das despesas. Toque num orçamento para o editar e mantenha-o premido para o remover.</string>
     <string name="criar_orcamento">Criar orçamento</string>
+    <!-- Formulário de orçamento -->
     <string name="orcamento_titulo">Criar orçamento</string>
     <string name="label_descricao">Descrição do serviço</string>
     <string name="hint_descricao">Ex.: Desenvolvimento de uma página web</string>
     <string name="label_horas">Horas previstas</string>
-    <string name="hint_horas">Ex: 4</string>
-    <string name="label_preco_hora">Preço por hora (€)</string>
-    <string name="hint_preco_hora">Ex: 15</string>
-    <string name="label_despesas">Despesas adicionais (€)</string>
+    <string name="hint_horas">Ex.: 4</string>
+    <string name="label_preco_hora">Preço por hora</string>
+    <string name="hint_preco_hora">Ex.: 15</string>
+    <string name="label_despesas">Despesas adicionais</string>
     <string name="hint_despesas">Ex.: 10 ou 0 se não existirem</string>
     <string name="calcular_orcamento">Calcular orçamento</string>
     <string name="erro_descricao_obrigatoria">Introduza a descrição do serviço</string>
-    <string name="erro_horas_invalidas">Introduza um número de horas válido,
-        superior a zero.</string>
-    <string name="erro_preco_hora_invalido">Introduza um preço por hora válido,
-        superior a zero.</string>
-    <string name="erro_despesas_invalidas">Introduza despesas válidas,
-        iguais ou superiores a zero.</string>
+    <string name="erro_horas_invalidas">Introduza um número de horas válido, superior a zero.</string>
+    <string name="erro_preco_hora_invalido">Introduza um preço por hora válido, superior a zero.</string>
+    <string name="erro_despesas_invalidas">Introduza despesas válidas, iguais ou superiores a zero.</string>
+    <!-- Ecrã de resultado (os marcadores %1$s e %1$.2f são preenchidos pelo código) -->
     <string name="resultado_titulo">Orçamento</string>
     <string name="resultado_descricao">Serviço: %1$s</string>
     <string name="resultado_custo">Custo do serviço: %1$.2f €</string>
@@ -27,12 +26,15 @@
     <string name="resultado_total">Total: %1$.2f €</string>
     <string name="editar">Editar</string>
     <string name="guardar">Guardar</string>
+    <!-- Remoção de um orçamento -->
     <string name="remover_titulo">Remover orçamento</string>
     <string name="remover_mensagem">Remover este orçamento?</string>
     <string name="remover">Remover</string>
     <string name="cancelar">Cancelar</string>
     <string name="sem_orcamentos">Sem orçamentos guardados</string>
+    <!-- Ecrã de abertura -->
     <string name="splash_subtitulo">Orçamentos sem complicações</string>
+    <!-- Início de sessão -->
     <string name="login_titulo">Iniciar sessão</string>
     <string name="login_email">Email</string>
     <string name="login_password">Password</string>
@@ -44,6 +46,7 @@
     <string name="erro_password_vazia">Introduza a password.</string>
     <string name="erro_login_credenciais">Email ou password incorretos.</string>
     <string name="erro_login_generico">Não foi possível iniciar sessão. Verifique a ligação à Internet.</string>
+    <!-- Registo -->
     <string name="registo_titulo">Criar conta</string>
     <string name="registo_confirmar_password">Confirmar password</string>
     <string name="registo_criar_conta">Criar conta</string>
@@ -53,17 +56,20 @@
     <string name="erro_email_existente">Já existe uma conta com este email.</string>
     <string name="erro_password_fraca">A password é demasiado fraca.</string>
     <string name="erro_registo_generico">Não foi possível criar a conta. Verifique a ligação à Internet.</string>
+    <!-- Recuperação da password -->
     <string name="recuperar_titulo">Recuperar password</string>
     <string name="recuperar_instrucoes">Introduza o email da sua conta. Enviaremos um link para definir uma nova password.</string>
     <string name="recuperar_enviar">Enviar link</string>
     <string name="recuperar_confirmacao">Se existir uma conta com este email, enviámos um link para redefinir a password. Verifique também a pasta de spam.</string>
     <string name="recuperar_voltar">Voltar ao início de sessão</string>
     <string name="erro_recuperar_generico">Não foi possível enviar o email. Verifique a ligação à Internet.</string>
+    <!-- Terminar sessão -->
     <string name="sair">Terminar sessão</string>
     <string name="sair_titulo">Terminar sessão</string>
     <string name="sair_mensagem">Pretende terminar a sessão?</string>
     <string name="sair_confirmar">Terminar</string>
     <string name="sessao_iniciada">Sessão iniciada como %1$s</string>
+    <!-- Erros de acesso à base de dados (Firestore) -->
     <string name="erro_carregar">Não foi possível carregar os orçamentos.</string>
     <string name="erro_guardar">Não foi possível guardar o orçamento.</string>
     <string name="erro_remover">Não foi possível remover o orçamento.</string>

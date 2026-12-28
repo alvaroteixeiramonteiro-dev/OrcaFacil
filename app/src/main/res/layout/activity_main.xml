@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ecrã principal: cabeçalho, lista de orçamentos (RecyclerView), botão para criar um
+     orçamento novo e zona da conta (email e botão de terminar sessão).
+     O LinearLayout interior traz o padding, porque o código dos insets faz setPadding na raiz. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -13,12 +16,13 @@
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Cabeçalho -->
         <TextView
             android:id="@+id/tvTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
             android:text="@string/app_name"
+            android:textColor="?attr/colorPrimary"
             android:textSize="32sp"
             android:textStyle="bold" />
 
@@ -26,43 +30,51 @@
             android:id="@+id/tvDescricao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:gravity="center"
+            android:layout_marginTop="8dp"
             android:text="@string/inicio_descricao"
-            android:textSize="18sp" />
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="15sp" />
 
+        <!-- Mensagem de lista vazia (só aparece quando não há orçamentos) -->
         <TextView
             android:id="@+id/tvVazio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
             android:text="@string/sem_orcamentos"
+            android:textColor="?attr/colorOnSurfaceVariant"
             android:textSize="18sp"
             android:visibility="gone" />
 
+        <!-- Lista: ocupa o espaço que sobra entre o cabeçalho e os botões -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvOrcamentos"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="16dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp" />
 
         <Button
             android:id="@+id/btnCriarOrcamento"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:minHeight="48dp"
+            android:layout_marginTop="8dp"
+            android:minHeight="52dp"
             android:text="@string/criar_orcamento"
             android:textAllCaps="false" />
 
+        <!-- Conta com sessão iniciada -->
         <TextView
             android:id="@+id/tvUtilizador"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:gravity="center"
-            android:textSize="14sp" />
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:textSize="13sp" />
 
         <Button
             android:id="@+id/btnSair"

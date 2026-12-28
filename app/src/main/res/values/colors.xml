@@ -2,4 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta da aplicação (tema claro). Verde-azulado, associado a finanças e confiança. -->
+    <color name="brand_primary">#00796B</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#B2DFDB</color>
+    <color name="brand_on_primary_container">#00201C</color>
+    <color name="brand_secondary">#4A635F</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+    <color name="brand_secondary_container">#CCE8E2</color>
+    <color name="brand_on_secondary_container">#05201C</color>
+    <color name="brand_surface">#F5FAF8</color>
+    <color name="brand_on_surface">#171D1B</color>
+    <color name="brand_surface_variant">#DAE5E1</color>
+    <color name="brand_on_surface_variant">#3F4946</color>
+    <color name="brand_surface_container">#E9EFEC</color>
+    <color name="brand_surface_container_highest">#DEE4E1</color>
+    <color name="brand_outline">#6F7977</color>
+    <color name="brand_outline_variant">#BEC9C5</color>
 </resources>

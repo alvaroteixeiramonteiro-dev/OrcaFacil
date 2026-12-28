@@ -1,97 +1,105 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Formulário de orçamento: descrição, horas, preço por hora e despesas.
+     O mesmo ecrã serve para criar um orçamento novo e para editar um existente.
+     A raiz é uma ScrollView e o padding fica no LinearLayout interior (insets no código). -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
-    
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp" >
-        
+        android:padding="24dp">
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:text="@string/orcamento_titulo"
+            android:textColor="?attr/colorPrimary"
             android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp" />
+            android:textStyle="bold" />
 
-        <TextView
+        <!-- Descrição do serviço (texto com várias linhas) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDescricao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/label_descricao"
-            android:textSize="16sp"
-            android:labelFor="@id/etDescricao" />
-        
-        <EditText
-            android:id="@+id/etDescricao"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="@string/hint_descricao"
-            android:inputType="textCapSentences|textMultiLine"
-            android:gravity="top"
-            android:minLines="2"
-            android:maxLines="4" />
+            android:hint="@string/label_descricao"
+            app:placeholderText="@string/hint_descricao">
 
-        <TextView
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDescricao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="4"
+                android:minLines="2" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Horas previstas -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilHoras"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/label_horas"
-            android:textSize="16sp"
-            android:labelFor="@id/etHoras" />
+            android:hint="@string/label_horas"
+            app:placeholderText="@string/hint_horas"
+            app:suffixText="h">
 
-        <EditText
-            android:id="@+id/etHoras"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="@string/hint_horas"
-            android:inputType="numberDecimal" />
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etHoras"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        <TextView
+        <!-- Preço por hora -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPrecoHora"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/label_preco_hora"
-            android:textSize="16sp"
-            android:labelFor="@id/etPrecoHora" />
-        
-        <EditText
-            android:id="@+id/etPrecoHora"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="@string/hint_preco_hora"
-            android:inputType="numberDecimal"/>
+            android:hint="@string/label_preco_hora"
+            app:placeholderText="@string/hint_preco_hora"
+            app:suffixText="€">
 
-        <TextView
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etPrecoHora"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Despesas adicionais (podem ser zero) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDespesas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="@string/label_despesas"
-            android:textSize="16sp"
-            android:labelFor="@id/etDespesas" />
+            android:hint="@string/label_despesas"
+            app:placeholderText="@string/hint_despesas"
+            app:suffixText="€">
 
-        <EditText
-            android:id="@+id/etDespesas"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
-            android:hint="@string/hint_despesas"
-            android:inputType="numberDecimal"/>
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDespesas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
 
         <Button
             android:id="@+id/btnCalcular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="48dp"
             android:layout_marginTop="24dp"
+            android:minHeight="52dp"
             android:text="@string/calcular_orcamento"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>
